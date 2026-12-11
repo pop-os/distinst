@@ -28,6 +28,10 @@ pub type Codesets = Vec<Option<Codeset>>;
 
 /// Fetch the default country for a given language, if it exists.
 pub fn get_default(lang: &str) -> Option<String> {
+    if lang == "kmr" {
+        return Some("ku_TR.UTF-8".into());
+    }
+
     LOCALES.get(lang).map(|value| {
         if let Some(country) = get_main_country(lang) {
             return match value.get(&Some(country.into())) {
@@ -175,6 +179,14 @@ fn parse_entry(line: &str) -> Option<LocaleEntry> {
                 }
                 (Some(lang), None) => LocaleEntry::new(lang.into(), None, None),
                 (Some(lang), Some(country)) => {
+                    if lang == "ku" {
+                        return Some(LocaleEntry::new(
+                            "kmr".into(),
+                            None,
+                            Some(("UTF-8".into(), true)),
+                        ));
+                    }
+
                     let mut codes = country.split('.');
                     match (codes.next(), codes.next()) {
                         (None, _) => LocaleEntry::new(lang.into(), None, None),
@@ -243,6 +255,11 @@ hak_TW UTF-8
         assert_eq!(
             parse_entry(&lines.next().unwrap()),
             Some(LocaleEntry::new("hak".into(), Some("TW".into()), Some(("UTF-8".into(), false))))
+        );
+
+        assert_eq!(
+            parse_entry("ku_TR.UTF-8 UTF-8"),
+            Some(LocaleEntry::new("kmr".into(), None, Some(("UTF-8".into(), true))))
         );
     }
 }
