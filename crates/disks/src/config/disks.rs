@@ -600,7 +600,13 @@ impl Disks {
                     | DeviceType::PED_DEVICE_LOOP
                     | DeviceType::PED_DEVICE_FILE
                     | DeviceType::PED_DEVICE_DM => continue,
-                    _ => disks.add(Disk::new(&mut device, false)?),
+                    _ => match Disk::new(&mut device, false) {
+                        Ok(disk) => disks.add(disk),
+                        Err(why) => {
+                            warn!("skipping {:?}: {}", device.path(), why);
+                            continue;
+                        }
+                    },
                 }
             }
         }
