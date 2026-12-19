@@ -16,7 +16,7 @@ pub fn get_language_name(code: &str) -> Option<&'static str> {
 /// Fetch a translated version of that name, based on the given language code.
 pub fn get_language_name_translated(code: &str) -> Option<String> {
     if code == "kmr" {
-        return Some("Kurdî (Kurmancî)".into());
+        return Some("Kurdish (Kurmanji)".into());
     }
 
     let current_lang = env::var("LANGUAGE");
