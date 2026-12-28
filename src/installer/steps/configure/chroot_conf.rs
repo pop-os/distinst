@@ -637,7 +637,7 @@ fn set_cosmic_xkb_config(config: &Config, path: PathBuf) -> io::Result<()> {
     model: "{}",
     layout: "{}",
     variant: "{}",
-    options: Some("lv3:ralt_switch,compose:rctrl"),
+    options: Some("lv3:ralt_switch"),
     repeat_delay: 600,
     repeat_rate: 25,
 )"#,
